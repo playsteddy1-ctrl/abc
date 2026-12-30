@@ -83,10 +83,15 @@ bool DX12Context::Initialize(IDXGISwapChain3* swapChain, HWND hwnd) {
     ui::ApplyDefaultTheme();
 
     ImGui_ImplWin32_Init(hwnd_);
-    ImGui_ImplDX12_InitInfo initInfo{};
-    initInfo.Device = device_.Get();
-    initInfo.CommandQueue = commandQueue_.Get();
-    initInfo.NumFramesInFlight = static_cast<int>(bufferCount_);
+    if (!ImGui_ImplDX12_Init(
+            device_.Get(),
+            static_cast<int>(bufferCount_),
+            desc.BufferDesc.Format,
+            srvHeap_.Get(),
+            srvHeap_->GetCPUDescriptorHandleForHeapStart(),
+            srvHeap_->GetGPUDescriptorHandleForHeapStart())) {
+        return false;
+    }
     initInfo.RTVFormat = desc.BufferDesc.Format;
     initInfo.DSVFormat = DXGI_FORMAT_UNKNOWN;
     initInfo.SrvDescriptorHeap = srvHeap_.Get();
