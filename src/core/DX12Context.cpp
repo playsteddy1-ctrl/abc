@@ -92,15 +92,6 @@ bool DX12Context::Initialize(IDXGISwapChain3* swapChain, HWND hwnd) {
             srvHeap_->GetGPUDescriptorHandleForHeapStart())) {
         return false;
     }
-    initInfo.RTVFormat = desc.BufferDesc.Format;
-    initInfo.DSVFormat = DXGI_FORMAT_UNKNOWN;
-    initInfo.SrvDescriptorHeap = srvHeap_.Get();
-    initInfo.LegacySingleSrvCpuDescriptor = srvHeap_->GetCPUDescriptorHandleForHeapStart();
-    initInfo.LegacySingleSrvGpuDescriptor = srvHeap_->GetGPUDescriptorHandleForHeapStart();
-
-    if (!ImGui_ImplDX12_Init(&initInfo)) {
-        return false;
-    }
 
     initialized_ = true;
     return true;
