@@ -1,0 +1,275 @@
+{
+  "version": "1.0.0",
+  "profileName": "Obsidian Default",
+  "menuKey": "Insert",
+  "snapGrid": 16,
+  "showGrid": true,
+  "theme": {
+    "accentPrimary": "#4F7CFF",
+    "accentSecondary": "#8B5CF6",
+    "glassOpacity": 0.72,
+    "cornerRadius": 10,
+    "borderOpacity": 0.16,
+    "animationSpeed": 14
+  },
+  "modules": {
+    "fps_counter": {
+      "id": "fps_counter",
+      "name": "FPS Counter",
+      "category": "Metrics",
+      "description": "Smoothed frame rate readout with optional frametime and prefix/suffix formatting.",
+      "enabled": true,
+      "hasHudElement": true,
+      "posX": 28,
+      "posY": 32,
+      "scale": 1,
+      "opacity": 1,
+      "showBackground": true,
+      "keybind": "None",
+      "settings": {
+        "prefix": "",
+        "suffix": " FPS",
+        "showFrameTime": true,
+        "smoothing": 10
+      }
+    },
+    "cps": {
+      "id": "cps",
+      "name": "CPS",
+      "category": "Combat & Input",
+      "description": "Tracks left and right clicks using a 1-second rolling ring-buffer timestamp queue.",
+      "enabled": true,
+      "hasHudElement": true,
+      "posX": 28,
+      "posY": 96,
+      "scale": 1,
+      "opacity": 1,
+      "showBackground": true,
+      "keybind": "None",
+      "settings": {
+        "showLeft": true,
+        "showRight": true,
+        "separator": "LMB | RMB",
+        "peakHold": false
+      }
+    },
+    "ping": {
+      "id": "ping",
+      "name": "Ping",
+      "category": "Metrics",
+      "description": "Displays current network round-trip latency in milliseconds with signal bands.",
+      "enabled": true,
+      "hasHudElement": true,
+      "posX": 196,
+      "posY": 32,
+      "scale": 1,
+      "opacity": 1,
+      "showBackground": true,
+      "keybind": "None",
+      "settings": {
+        "prefix": "Ping ",
+        "colorByLatency": true,
+        "showBar": true
+      }
+    },
+    "speed_display": {
+      "id": "speed_display",
+      "name": "Speed Display",
+      "category": "Metrics",
+      "description": "Horizontal velocity computed via hypot(dx, dz) * 20 with exponential smoothing.",
+      "enabled": true,
+      "hasHudElement": true,
+      "posX": 28,
+      "posY": 160,
+      "scale": 1,
+      "opacity": 1,
+      "showBackground": true,
+      "keybind": "None",
+      "settings": {
+        "unit": "BPS",
+        "decimals": 2,
+        "smoothSpeed": 12
+      }
+    },
+    "entity_counter": {
+      "id": "entity_counter",
+      "name": "Entity Counter",
+      "category": "Metrics",
+      "description": "Shows rendered versus total loaded entities inside the active world snapshot.",
+      "enabled": true,
+      "hasHudElement": true,
+      "posX": 196,
+      "posY": 96,
+      "scale": 1,
+      "opacity": 1,
+      "showBackground": true,
+      "keybind": "None",
+      "settings": {
+        "showTotal": true,
+        "label": "Entities"
+      }
+    },
+    "keystrokes": {
+      "id": "keystrokes",
+      "name": "Keystrokes",
+      "category": "Combat & Input",
+      "description": "Animated WASD, Spacebar, and LMB/RMB overlay with live CPS and press fade lerps.",
+      "enabled": true,
+      "hasHudElement": true,
+      "posX": 28,
+      "posY": 260,
+      "scale": 1,
+      "opacity": 1,
+      "showBackground": true,
+      "keybind": "None",
+      "settings": {
+        "showSpace": true,
+        "showMouse": true,
+        "showCpsInside": true,
+        "fadeSpeed": 16,
+        "accentColor": "#4F7CFF"
+      }
+    },
+    "mouse_strokes": {
+      "id": "mouse_strokes",
+      "name": "Mouse Strokes",
+      "category": "Combat & Input",
+      "description": "Smooth fading mouse-movement vector trail visualizer using a pre-allocated ring buffer.",
+      "enabled": true,
+      "hasHudElement": true,
+      "posX": 28,
+      "posY": 544,
+      "scale": 1,
+      "opacity": 1,
+      "showBackground": true,
+      "keybind": "None",
+      "settings": {
+        "trailLength": 26,
+        "lineThickness": 2.5,
+        "strokeColor": "#8B5CF6",
+        "decayRate": 4.5
+      }
+    },
+    "armor_hud": {
+      "id": "armor_hud",
+      "name": "Armor HUD",
+      "category": "Status",
+      "description": "Displays helmet, chestplate, leggings, boots, and held item with durability bars.",
+      "enabled": true,
+      "hasHudElement": true,
+      "posX": 836,
+      "posY": 420,
+      "scale": 1,
+      "opacity": 1,
+      "showBackground": true,
+      "keybind": "None",
+      "settings": {
+        "orientation": "Vertical",
+        "showHeldItem": true,
+        "showPercent": true,
+        "showBar": true
+      }
+    },
+    "saturation": {
+      "id": "saturation",
+      "name": "Saturation",
+      "category": "Status",
+      "description": "Displays food saturation level and exhaustion buffer alongside the hunger readout.",
+      "enabled": true,
+      "hasHudElement": true,
+      "posX": 520,
+      "posY": 856,
+      "scale": 1,
+      "opacity": 1,
+      "showBackground": true,
+      "keybind": "None",
+      "settings": {
+        "showExhaustion": true,
+        "showNumeric": true,
+        "barColor": "#8B5CF6"
+      }
+    },
+    "custom_crosshair": {
+      "id": "custom_crosshair",
+      "name": "Custom Crosshair",
+      "category": "World & UI",
+      "description": "Crisp vector crosshair rendered on the ImGui background draw list with dynamic spread.",
+      "enabled": true,
+      "hasHudElement": true,
+      "posX": 500,
+      "posY": 500,
+      "scale": 1,
+      "opacity": 1,
+      "showBackground": false,
+      "keybind": "None",
+      "settings": {
+        "gap": 4,
+        "length": 8,
+        "thickness": 2,
+        "centerDot": true,
+        "outline": true,
+        "dynamicSpread": true,
+        "color": "#E2E8F0"
+      }
+    },
+    "list_players": {
+      "id": "list_players",
+      "name": "List Players",
+      "category": "World & UI",
+      "description": "Translucent tab-style roster of connected players with round-trip latency indicators.",
+      "enabled": true,
+      "hasHudElement": true,
+      "posX": 772,
+      "posY": 32,
+      "scale": 1,
+      "opacity": 1,
+      "showBackground": true,
+      "keybind": "Tab",
+      "settings": {
+        "maxVisible": 6,
+        "showPing": true,
+        "showRole": true
+      }
+    },
+    "movable_chat": {
+      "id": "movable_chat",
+      "name": "Movable Chat",
+      "category": "World & UI",
+      "description": "Repositions the chat container offset rectangle anywhere across the screen grid.",
+      "enabled": true,
+      "hasHudElement": true,
+      "posX": 28,
+      "posY": 736,
+      "scale": 1,
+      "opacity": 1,
+      "showBackground": true,
+      "keybind": "None",
+      "settings": {
+        "width": 310,
+        "maxLines": 4,
+        "showTimestamps": true
+      }
+    },
+    "fps_boost": {
+      "id": "fps_boost",
+      "name": "FPS Boost",
+      "category": "Performance",
+      "description": "Configures culling distances, particle budgets, VSync override, and UI tick throttling.",
+      "enabled": true,
+      "hasHudElement": false,
+      "posX": 780,
+      "posY": 280,
+      "scale": 1,
+      "opacity": 1,
+      "showBackground": true,
+      "keybind": "None",
+      "settings": {
+        "entityCulling": true,
+        "cullDistance": 64,
+        "particleLimit": "Reduced",
+        "vsyncOverride": false,
+        "uiTickThrottle": 1
+      }
+    }
+  }
+}
